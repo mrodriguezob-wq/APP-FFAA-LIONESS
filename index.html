@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="es-PE" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070a14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FFAA Lioness" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Calculadora FFAA — LIONESS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: '#070a14',
+            magentaBrand: '#ec268f',
+            cyanBrand: '#29abe2',
+            amberBrand: '#facc15'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --brand-magenta: #ec268f;
+      --brand-cyan: #29abe2;
+      --brand-amber: #facc15;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(236, 38, 143, 0.24), transparent 40%),
+        radial-gradient(circle at 50% 6%, rgba(41, 171, 226, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(250, 204, 21, 0.20), transparent 38%),
+        radial-gradient(circle at 50% 94%, rgba(59, 130, 246, 0.16), transparent 48%),
+        #070a14;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass-panel {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(20, 29, 54, 0.72),
+        rgba(11, 16, 32, 0.78) 55%,
+        rgba(18, 24, 46, 0.72)
+      );
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 0 0 1px rgba(41, 171, 226, 0.14),
+        0 18px 42px -10px rgba(0, 0, 0, 0.72),
+        0 0 32px -12px rgba(236, 38, 143, 0.26),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .glass-calc-shell {
+      position: relative;
+      background: linear-gradient(
+        160deg,
+        rgba(236, 38, 143, 0.11) 0%,
+        rgba(13, 20, 40, 0.84) 35%,
+        rgba(41, 171, 226, 0.10) 72%,
+        rgba(250, 204, 21, 0.08) 100%
+      );
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow:
+        0 0 0 1px rgba(250, 204, 21, 0.12),
+        0 20px 48px -12px rgba(0, 0, 0, 0.78),
+        0 0 36px -14px rgba(41, 171, 226, 0.30),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.26);
+    }
+
+    .glass-subcard {
+      background: linear-gradient(145deg, rgba(14, 21, 42, 0.68), rgba(9, 14, 28, 0.76));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-glow-cyan {
+      background: linear-gradient(145deg, rgba(41, 171, 226, 0.24), rgba(11, 22, 42, 0.78));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(41, 171, 226, 0.48);
+      box-shadow: 0 0 24px -6px rgba(41, 171, 226, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+
+    .glass-glow-amber {
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.20), rgba(28, 22, 12, 0.78));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      box-shadow: 0 0 24px -6px rgba(250, 204, 21, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+
+    .glass-glow-magenta {
+      background: linear-gradient(145deg, rgba(236, 38, 143, 0.28), rgba(32, 12, 34, 0.82));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(236, 38, 143, 0.56);
+      box-shadow: 0 0 28px -5px rgba(236, 38, 143, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .input-glass {
+      background: rgba(9, 14, 28, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .input-glass:focus {
+      outline: none;
+      border-color: #29abe2;
+      box-shadow:
+        0 0 0 3px rgba(41, 171, 226, 0.22),
+        0 0 18px rgba(236, 38, 143, 0.18);
+    }
+
+    .input-cd-readonly {
+      background: rgba(15, 23, 42, 0.46);
+      border: 1px dashed rgba(148, 163, 184, 0.32);
+      color: #cbd5e1;
+    }
+
+    .input-cd-readonly:focus {
+      outline: none;
+      border-style: solid;
+      border-color: rgba(148, 163, 184, 0.65);
+      box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.15);
+    }
+
+    .logo-hd-stage {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 12px 30px -10px rgba(0, 0, 0, 0.65),
+        0 0 24px -8px rgba(41, 171, 226, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-gradient-text {
+      background: linear-gradient(90deg, #ff4da6 0%, #38bdf8 52%, #facc15 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-brand-primary {
+      background: linear-gradient(135deg, #ec268f 0%, #29abe2 58%, #eab308 115%);
+      background-size: 160% 160%;
+      box-shadow:
+        0 10px 26px -6px rgba(236, 38, 143, 0.45),
+        0 0 20px -8px rgba(41, 171, 226, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease, background-position 0.3s ease;
+    }
+
+    .btn-brand-primary:hover {
+      filter: brightness(1.08);
+      background-position: 100% 50%;
+    }
+
+    .btn-brand-cyan {
+      background: linear-gradient(135deg, #29abe2 0%, #2563eb 100%);
+      box-shadow: 0 8px 20px -6px rgba(41, 171, 226, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-brand-cyan:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-brand-amber {
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      color: #090e1c;
+      box-shadow: 0 8px 20px -6px rgba(250, 204, 21, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-brand-amber:hover {
+      filter: brightness(1.06);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-10">
+
+  <!-- LOGO VECTORIAL HD REUTILIZABLE (TEMPLATE) -->
+  <template id="hdLogoTemplate">
+    <svg viewBox="0 0 600 290" width="100%" height="100%" role="img" aria-label="Logo Equipo Lioness"
+      style="shape-rendering: geometricPrecision; overflow: visible;">
+      <defs>
+        <filter id="logoGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#ec268f" flood-opacity="0.28" />
+          <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#29abe2" flood-opacity="0.25" />
+        </filter>
+        <linearGradient id="gradMagentaHead" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff5cb3" />
+          <stop offset="55%" stop-color="#ec268f" />
+          <stop offset="100%" stop-color="#b5176b" />
+        </linearGradient>
+        <linearGradient id="gradMagentaRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff47a3" />
+          <stop offset="48%" stop-color="#e31c79" />
+          <stop offset="100%" stop-color="#9d1761" />
+        </linearGradient>
+        <linearGradient id="gradCyanHead" x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="#67e8f9" />
+          <stop offset="50%" stop-color="#29abe2" />
+          <stop offset="100%" stop-color="#1d6fd6" />
+        </linearGradient>
+        <linearGradient id="gradCyanRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#5ce1ff" />
+          <stop offset="52%" stop-color="#29abe2" />
+          <stop offset="100%" stop-color="#3b5bdb" />
+        </linearGradient>
+        <linearGradient id="gradAmberHead" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fef08a" />
+          <stop offset="55%" stop-color="#facc15" />
+          <stop offset="100%" stop-color="#eab308" />
+        </linearGradient>
+        <linearGradient id="gradAmberRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fde047" />
+          <stop offset="50%" stop-color="#f59e0b" />
+          <stop offset="100%" stop-color="#d97706" />
+        </linearGradient>
+        <linearGradient id="glassSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+          <stop offset="55%" stop-color="#ffffff" stop-opacity="0.04" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <g filter="url(#logoGlow)">
+        <circle cx="145" cy="52" r="34" fill="url(#gradMagentaHead)" />
+        <ellipse cx="136" cy="40" rx="14" ry="8" transform="rotate(-22 136 40)" fill="#ffffff" opacity="0.28" />
+        <circle cx="300" cy="84" r="34" fill="url(#gradCyanHead)" />
+        <ellipse cx="291" cy="72" rx="14" ry="8" transform="rotate(-22 291 72)" fill="#ffffff" opacity="0.28" />
+        <circle cx="455" cy="52" r="34" fill="url(#gradAmberHead)" />
+        <ellipse cx="446" cy="40" rx="14" ry="8" transform="rotate(-22 446 40)" fill="#ffffff" opacity="0.28" />
+
+        <path d="M 300 132 C 245 132, 222 162, 222 205 C 222 246, 252 268, 300 268 C 348 268, 378 246, 378 205 C 378 162, 355 132, 300 132 Z M 300 166 C 328 166, 342 182, 342 205 C 342 228, 328 236, 300 236 C 272 236, 258 228, 258 205 C 258 182, 272 166, 300 166 Z"
+              fill="url(#gradAmberRibbon)" fill-rule="evenodd" />
+        <path d="M 455 104 C 398 104, 366 138, 366 196 L 366 238 C 366 262, 384 274, 412 274 L 462 274 C 496 274, 516 254, 516 218 L 516 168 C 516 126, 490 104, 455 104 Z M 455 138 C 472 138, 480 148, 480 168 L 480 218 C 480 234, 472 240, 456 240 L 414 240 C 404 240, 400 235, 400 225 L 400 196 C 400 158, 422 138, 455 138 Z"
+              fill="url(#gradAmberRibbon)" fill-rule="evenodd" />
+        <path d="M 145 104 C 110 104, 84 126, 84 168 L 84 218 C 84 254, 104 274, 138 274 L 188 274 C 216 274, 234 262, 234 238 L 234 196 C 234 138, 202 104, 145 104 Z M 145 138 C 178 138, 200 158, 200 196 L 200 225 C 200 235, 196 240, 186 240 L 144 240 C 128 240, 120 234, 120 218 L 120 168 C 120 148, 128 138, 145 138 Z"
+              fill="url(#gradMagentaRibbon)" fill-rule="evenodd" />
+        <path d="M 300 132 C 262 132, 236 154, 220 192 L 192 252 C 184 268, 194 276, 214 276 L 246 276 C 262 276, 272 266, 278 250 L 300 194 L 322 250 C 328 266, 338 276, 354 276 L 386 276 C 406 276, 416 268, 408 252 L 380 192 C 364 154, 338 132, 300 132 Z"
+              fill="url(#gradCyanRibbon)" />
+        <rect x="70" y="12" width="460" height="145" rx="40" fill="url(#glassSheen)" pointer-events="none" />
+      </g>
+    </svg>
+  </template>
+
+  <!-- PANTALLA DE LOGIN PREVIA -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-md glass-panel rounded-3xl p-6 space-y-5">
+      <div class="text-center space-y-2.5">
+        <div class="mx-auto w-44 h-24 rounded-2xl logo-hd-stage px-3 py-2 flex items-center justify-center">
+          <div id="loginLogoMount" class="w-full h-full flex items-center justify-center"></div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold tracking-wider uppercase">
+          <span class="w-2 h-2 rounded-full bg-[#ec268f] shadow-[0_0_8px_#ec268f]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#29abe2] shadow-[0_0_8px_#29abe2]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#facc15] shadow-[0_0_8px_#facc15]"></span>
+          <span class="brand-gradient-text">LIONESS · DXP</span>
+        </div>
+
+        <h1 class="text-2xl font-extrabold text-white tracking-tight">Acceso Calculadora FFAA</h1>
+        <p class="text-xs text-slate-300">Ingresa con tu usuario autorizado</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginUser" class="block text-xs font-semibold text-slate-200 mb-1.5">Usuario</label>
+          <input id="loginUser" type="text" autocomplete="username" placeholder=""
+            class="w-full rounded-xl input-glass px-3.5 py-3 text-sm text-white placeholder-slate-400" required />
+        </div>
+
+        <div>
+          <label for="loginPass" class="block text-xs font-semibold text-slate-200 mb-1.5">Contraseña</label>
+          <input id="loginPass" type="password" autocomplete="current-password" placeholder=""
+            class="w-full rounded-xl input-glass px-3.5 py-3 text-sm text-white placeholder-slate-400" required />
+        </div>
+
+        <button id="btnLoginSubmit" type="submit"
+          class="w-full rounded-xl btn-brand-primary text-white font-bold text-sm py-3.5 active:scale-[0.99]">
+          Ingresar a la Calculadora
+        </button>
+      </form>
+
+      <p id="loginError" class="text-xs text-center text-[#ff6ec7] min-h-[1rem]"></p>
+    </div>
+  </div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="appScreen" class="hidden max-w-xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- Encabezado con Logo HD Full Glass -->
+    <header class="glass-panel rounded-3xl p-4 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-16 h-11 rounded-2xl logo-hd-stage px-1.5 py-1 flex items-center justify-center shrink-0 overflow-hidden">
+          <svg viewBox="0 0 600 290" class="w-full h-full block" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Logo Equipo Lioness">
+            <defs>
+              <linearGradient id="hdrGradMagenta" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff5cb3" />
+                <stop offset="55%" stop-color="#ec268f" />
+                <stop offset="100%" stop-color="#b5176b" />
+              </linearGradient>
+              <linearGradient id="hdrGradCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#67e8f9" />
+                <stop offset="52%" stop-color="#29abe2" />
+                <stop offset="100%" stop-color="#1d6fd6" />
+              </linearGradient>
+              <linearGradient id="hdrGradAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="55%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+            <circle cx="145" cy="52" r="34" fill="url(#hdrGradMagenta)" />
+            <circle cx="300" cy="84" r="34" fill="url(#hdrGradCyan)" />
+            <circle cx="455" cy="52" r="34" fill="url(#hdrGradAmber)" />
+            <path d="M 300 132 C 245 132, 222 162, 222 205 C 222 246, 252 268, 300 268 C 348 268, 378 246, 378 205 C 378 162, 355 132, 300 132 Z M 300 166 C 328 166, 342 182, 342 205 C 342 228, 328 236, 300 236 C 272 236, 258 228, 258 205 C 258 182, 272 166, 300 166 Z" fill="url(#hdrGradAmber)" fill-rule="evenodd" />
+            <path d="M 455 104 C 398 104, 366 138, 366 196 L 366 238 C 366 262, 384 274, 412 274 L 462 274 C 496 274, 516 254, 516 218 L 516 168 C 516 126, 490 104, 455 104 Z M 455 138 C 472 138, 480 148, 480 168 L 480 218 C 480 234, 472 240, 456 240 L 414 240 C 404 240, 400 235, 400 225 L 400 196 C 400 158, 422 138, 455 138 Z" fill="url(#hdrGradAmber)" fill-rule="evenodd" />
+            <path d="M 145 104 C 110 104, 84 126, 84 168 L 84 218 C 84 254, 104 274, 138 274 L 188 274 C 216 274, 234 262, 234 238 L 234 196 C 234 138, 202 104, 145 104 Z M 145 138 C 178 138, 200 158, 200 196 L 200 225 C 200 235, 196 240, 186 240 L 144 240 C 128 240, 120 234, 120 218 L 120 168 C 120 148, 128 138, 145 138 Z" fill="url(#hdrGradMagenta)" fill-rule="evenodd" />
+            <path d="M 300 132 C 262 132, 236 154, 220 192 L 192 252 C 184 268, 194 276, 214 276 L 246 276 C 262 276, 272 266, 278 250 L 300 194 L 322 250 C 328 266, 338 276, 354 276 L 386 276 C 406 276, 416 268, 408 252 L 380 192 C 364 154, 338 132, 300 132 Z" fill="url(#hdrGradCyan)" />
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-extrabold tracking-wider uppercase brand-gradient-text">
+              LIONESS · DXP
+            </span>
+            <span id="userBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-[#29abe2]/15 border border-[#29abe2]/45 text-sky-200 font-medium truncate max-w-[140px]"></span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight mt-0.5 truncate">Calculadora FFAA y PNP</h1>
+          <p id="statusBadge" class="text-[11px] text-slate-300 mt-0.5 truncate">64 escalas activas · Modo offline listo</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnInstall" type="button"
+          class="hidden btn-brand-primary text-white text-xs font-bold px-3 py-2 rounded-xl">
+          Instalar
+        </button>
+        <button id="btnConfig" type="button" title="Configurar Google Apps Script"
+          class="input-glass hover:border-[#29abe2] text-sky-200 text-xs font-semibold px-2.5 py-2 rounded-xl">
+          API
+        </button>
+        <button id="btnLogout" type="button" title="Cerrar sesión"
+          class="input-glass hover:border-[#ec268f] text-pink-200 text-xs font-semibold px-2.5 py-2 rounded-xl">
+          Salir
+        </button>
+      </div>
+    </header>
+
+    <!-- Banner iOS -->
+    <div id="iosHint" class="hidden glass-glow-amber rounded-2xl p-3.5 text-xs text-amber-200">
+      En iPhone/iPad: toca <strong>Compartir</strong> (cuadro con flecha) y luego <strong>"Agregar a inicio"</strong> para instalarla como app.
+    </div>
+
+    <!-- Panel de configuración API y sincronización -->
+    <section id="configPanel" class="hidden glass-panel rounded-3xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white">Conexión Google Sheets (Apps Script)</h2>
+        <button id="btnCloseConfig" type="button" class="text-xs text-slate-300 hover:text-white">Cerrar</button>
+      </div>
+      <p class="text-xs text-slate-300">
+        URL activa para validar en <code class="text-[#38bdf8]">USUARIOS</code>, sincronizar escalas y guardar simulaciones.
+      </p>
+      <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+        class="w-full rounded-xl input-glass px-3 py-2.5 text-sm text-white placeholder-slate-400" />
+      <div class="grid grid-cols-3 gap-2">
+        <button id="btnSaveGasUrl" type="button" class="btn-brand-primary text-white text-xs font-bold py-2.5 rounded-xl">
+          Guardar URL
+        </button>
+        <button id="btnRefreshEscala" type="button" class="btn-brand-cyan text-white text-xs font-bold py-2.5 rounded-xl">
+          Actualizar Escala
+        </button>
+        <button id="btnSyncQueue" type="button" class="input-glass hover:border-[#facc15] text-amber-200 text-xs font-bold py-2.5 rounded-xl">
+          Cola (<span id="pendingCount">0</span>)
+        </button>
+      </div>
+      <p id="lastSyncInfo" class="text-[11px] text-slate-300"></p>
+    </section>
+
+    <!-- Contenedor Principal Full Glass de la Calculadora (Capturable como Imagen) -->
+    <main id="captureCard" class="glass-calc-shell rounded-3xl p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-white/10">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="semaforoDot" class="w-2.5 h-2.5 rounded-full bg-[#29abe2] shadow-[0_0_10px_#29abe2] shrink-0"></span>
+          <h2 class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-100 leading-snug">
+            SIMULADOR PARA OBTENER EL NETO Y CUOTA
+          </h2>
+        </div>
+        <span id="semaforoBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[#facc15] shrink-0">
+          Full Glass HD
+        </span>
+      </div>
+
+      <!-- Selección Convenio y Grado -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="convenioSelect" class="block text-xs font-semibold text-slate-200 mb-1">Convenio</label>
+          <select id="convenioSelect" class="w-full rounded-xl input-glass px-3 py-2.5 text-sm font-medium text-white"></select>
+        </div>
+
+        <div>
+          <label for="gradoSelect" class="block text-xs font-semibold text-slate-200 mb-1">Grado</label>
+          <select id="gradoSelect" class="w-full rounded-xl input-glass px-3 py-2.5 text-sm font-medium text-white"></select>
+        </div>
+      </div>
+
+      <!-- Datos de escala autocompletados -->
+      <div class="grid grid-cols-3 gap-2.5 rounded-2xl glass-subcard p-3">
+        <div>
+          <div class="text-[11px] text-slate-300">Sueldo Base</div>
+          <div id="valSueldoBase" class="text-sm font-bold text-white mt-0.5">—</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-slate-300">Bono</div>
+          <div id="valBono" class="text-sm font-bold text-[#facc15] mt-0.5">—</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-slate-300">Rem. Bruta</div>
+          <div id="valBruta" class="text-sm font-extrabold text-[#38bdf8] mt-0.5">—</div>
+        </div>
+      </div>
+
+      <!-- Entradas del evaluado con suma automática -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label for="edadInput" class="block text-xs font-semibold text-slate-200 mb-1">Edad (años)</label>
+          <input id="edadInput" type="number" min="18" max="80" step="1" placeholder="Ej. 42"
+            class="w-full rounded-xl input-glass px-3 py-2.5 text-sm text-white placeholder-slate-500" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="leyInput" class="text-xs font-semibold text-slate-200">Descuento Ley (S/)</label>
+            <span id="leyPreview" class="text-[10px] font-semibold text-[#38bdf8]"></span>
+          </div>
+          <input id="leyInput" type="text" inputmode="decimal" data-sum-input="true" placeholder="Ej. 350 + 120"
+            class="w-full rounded-xl input-glass px-3 py-2.5 text-sm text-white placeholder-slate-500" />
+          <p class="text-[10px] text-slate-400 mt-1">Puedes sumar: M1 + M2 + M3</p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="facultativoInput" class="text-xs font-semibold text-slate-200">Desc. Facultativo (S/)</label>
+            <span id="facultativoPreview" class="text-[10px] font-semibold text-[#38bdf8]"></span>
+          </div>
+          <input id="facultativoInput" type="text" inputmode="decimal" data-sum-input="true" placeholder="Ej. 450 + 180"
+            class="w-full rounded-xl input-glass px-3 py-2.5 text-sm text-white placeholder-slate-500" />
+          <p class="text-[10px] text-slate-400 mt-1">Se suma al salir del campo</p>
+        </div>
+      </div>
+
+      <!-- Campos Informativos de Compra de Deuda (NO modifican los resultados) -->
+      <div class="rounded-2xl glass-subcard p-3 space-y-2.5 border border-white/10">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+            Referencia Compra de Deuda (Informativo)
+          </span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">
+            No altera cálculos
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="bancoCdInput" class="text-xs font-semibold text-slate-300">BANCO CD (S/)</label>
+              <span id="bancoCdPreview" class="text-[10px] font-semibold text-slate-400"></span>
+            </div>
+            <input id="bancoCdInput" type="text" inputmode="decimal" data-sum-input="true" placeholder="Cuota banco a comprar"
+              class="w-full rounded-xl input-cd-readonly px-3 py-2 text-sm placeholder-slate-500" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="otrosCdInput" class="text-xs font-semibold text-slate-300">OTROS CD (S/)</label>
+              <span id="otrosCdPreview" class="text-[10px] font-semibold text-slate-400"></span>
+            </div>
+            <input id="otrosCdInput" type="text" inputmode="decimal" data-sum-input="true" placeholder="Otras cuotas a comprar"
+              class="w-full rounded-xl input-cd-readonly px-3 py-2 text-sm placeholder-slate-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenedor de Porcentaje y Resultados con los 3 colores del logo -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <div id="boxPorcentaje" class="rounded-2xl glass-glow-cyan p-3.5">
+          <div class="text-xs font-semibold text-sky-200">% Cuota Máxima</div>
+          <div id="valPorcentaje" class="text-xl font-extrabold text-[#38bdf8] mt-1">—</div>
+          <div id="valReglaEdad" class="text-[11px] text-sky-100/80 mt-0.5 leading-snug">Elige convenio y edad</div>
+        </div>
+
+        <div class="rounded-2xl glass-glow-amber p-3.5">
+          <div class="text-xs font-semibold text-amber-200">Sueldo Neto</div>
+          <div id="valNeto" class="text-xl font-extrabold text-[#facc15] mt-1">S/ 0.00</div>
+          <div class="text-[11px] text-amber-100/75 mt-0.5">Bruto - Ley - Facult.</div>
+        </div>
+
+        <div class="rounded-2xl glass-glow-magenta p-3.5">
+          <div class="text-xs font-bold text-pink-200">Cuota Liquidez</div>
+          <div id="valLiquidez" class="text-2xl font-black text-[#ff5cb3] mt-1">S/ 0.00</div>
+          <div id="valEstadoLiquidez" class="text-[11px] text-pink-100/80 mt-0.5">Capacidad de cuota</div>
+        </div>
+      </div>
+
+      <!-- Acciones (Ocultas automáticamente al capturar imagen PNG) -->
+      <div data-html2canvas-ignore="true" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+        <button id="btnSaveSim" type="button"
+          class="w-full btn-brand-primary active:scale-[0.99] text-white font-bold text-xs sm:text-sm py-3 rounded-xl">
+          Guardar Simulación
+        </button>
+        <button id="btnWhatsApp" type="button"
+          class="w-full btn-brand-amber active:scale-[0.99] font-bold text-xs sm:text-sm py-3 rounded-xl">
+          Copiar WhatsApp
+        </button>
+        <button id="btnExportImg" type="button"
+          class="w-full btn-brand-cyan active:scale-[0.99] text-white font-bold text-xs sm:text-sm py-3 rounded-xl">
+          Descargar Tarjeta
+        </button>
+      </div>
+      <p data-html2canvas-ignore="true" id="feedbackMsg" class="text-xs text-center text-[#38bdf8] min-h-[1rem]"></p>
+    </main>
+
+    <!-- Historial reciente local -->
+    <section class="glass-panel rounded-3xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white">Simulaciones recientes</h2>
+        <button id="btnClearHistory" type="button" class="text-xs text-slate-300 hover:text-[#ff5cb3]">Limpiar</button>
+      </div>
+      <div id="historyList" class="space-y-2 text-xs text-slate-200">
+        <p class="text-slate-400">Aún no hay simulaciones guardadas en este dispositivo.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Montar logo HD en login
+    (function mountHdLogos() {
+      const tpl = document.getElementById("hdLogoTemplate");
+      if (!tpl) return;
+      const target = document.getElementById("loginLogoMount");
+      if (target) {
+        target.innerHTML = "";
+        target.appendChild(tpl.content.cloneNode(true));
+      }
+    })();
+
+    // URL FIJA DE TU GOOGLE APPS SCRIPT
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzbsNyTVm4dgSpHVNP5ORvW8k0-XChQq8nLkM8mN_Zmm5Mq0R_vc8pCvk-Kk45Gx37qbA/exec";
+
+    const DEFAULT_ESCALA_FFAA = [
+      { convenio: "PNP", grado: "TTE GRAL", sueldoBase: 12688.04, bono: 2750.00 },
+      { convenio: "PNP", grado: "GRAL", sueldoBase: 12377.18, bono: 2550.00 },
+      { convenio: "PNP", grado: "CRL", sueldoBase: 10256.56, bono: 2050.00 },
+      { convenio: "PNP", grado: "CMDT", sueldoBase: 6332.60, bono: 2000.00 },
+      { convenio: "PNP", grado: "MY", sueldoBase: 4816.38, bono: 1750.00 },
+      { convenio: "PNP", grado: "CAP", sueldoBase: 4003.80, bono: 1650.00 },
+      { convenio: "PNP", grado: "TTE", sueldoBase: 3342.03, bono: 1650.00 },
+      { convenio: "PNP", grado: "ALF", sueldoBase: 3263.36, bono: 1450.00 },
+      { convenio: "PNP", grado: "SO SUP", sueldoBase: 3949.79, bono: 1650.00 },
+      { convenio: "PNP", grado: "SO BRG", sueldoBase: 3790.22, bono: 1650.00 },
+      { convenio: "PNP", grado: "SO TCO 1", sueldoBase: 3525.18, bono: 1450.00 },
+      { convenio: "PNP", grado: "SO TCO 2", sueldoBase: 3298.07, bono: 1200.00 },
+      { convenio: "PNP", grado: "SO TCO 3", sueldoBase: 3114.80, bono: 1200.00 },
+      { convenio: "PNP", grado: "SO 1", sueldoBase: 3023.96, bono: 1200.00 },
+      { convenio: "PNP", grado: "SO 2", sueldoBase: 2967.87, bono: 1200.00 },
+      { convenio: "PNP", grado: "SO 3", sueldoBase: 2924.82, bono: 1200.00 },
+
+      { convenio: "FUERZA AEREA DEL PERU", grado: "TTE GRAL", sueldoBase: 12668.04, bono: 2750.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "MY GRAL", sueldoBase: 12377.18, bono: 2550.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "CRL", sueldoBase: 10226.56, bono: 2200.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "CMDT", sueldoBase: 6332.60, bono: 2200.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "MY", sueldoBase: 4816.38, bono: 1800.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "CAP", sueldoBase: 4003.08, bono: 1650.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "TTE", sueldoBase: 3342.03, bono: 1650.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "ALF", sueldoBase: 3262.36, bono: 1450.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "TCO S", sueldoBase: 3949.79, bono: 1650.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "TCO I", sueldoBase: 3790.22, bono: 1650.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "TCO 1", sueldoBase: 3525.18, bono: 1450.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "TCO 2", sueldoBase: 3298.07, bono: 1300.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "TCO 3", sueldoBase: 3114.80, bono: 1300.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "SO 1", sueldoBase: 3023.96, bono: 1300.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "SO 2", sueldoBase: 2967.87, bono: 1300.00 },
+      { convenio: "FUERZA AEREA DEL PERU", grado: "SO 3", sueldoBase: 2924.82, bono: 1250.00 },
+
+      { convenio: "EJERCITO PERUANO", grado: "GRAL DIV", sueldoBase: 12688.04, bono: 2750.00 },
+      { convenio: "EJERCITO PERUANO", grado: "GRAL BRIG", sueldoBase: 12377.18, bono: 2550.00 },
+      { convenio: "EJERCITO PERUANO", grado: "CRL", sueldoBase: 10226.56, bono: 2200.00 },
+      { convenio: "EJERCITO PERUANO", grado: "TTE CRL", sueldoBase: 6332.60, bono: 2200.00 },
+      { convenio: "EJERCITO PERUANO", grado: "MY", sueldoBase: 4816.38, bono: 1800.00 },
+      { convenio: "EJERCITO PERUANO", grado: "CAP", sueldoBase: 4003.08, bono: 1650.00 },
+      { convenio: "EJERCITO PERUANO", grado: "TTE", sueldoBase: 3342.03, bono: 1650.00 },
+      { convenio: "EJERCITO PERUANO", grado: "STTE", sueldoBase: 3263.36, bono: 1450.00 },
+      { convenio: "EJERCITO PERUANO", grado: "TCO JS (SUP)", sueldoBase: 3949.79, bono: 1650.00 },
+      { convenio: "EJERCITO PERUANO", grado: "TCO JS (BRG)", sueldoBase: 3790.22, bono: 1650.00 },
+      { convenio: "EJERCITO PERUANO", grado: "TCO 1", sueldoBase: 3525.18, bono: 1450.00 },
+      { convenio: "EJERCITO PERUANO", grado: "TCO 2", sueldoBase: 3298.07, bono: 1300.00 },
+      { convenio: "EJERCITO PERUANO", grado: "TCO 3", sueldoBase: 3114.80, bono: 1300.00 },
+      { convenio: "EJERCITO PERUANO", grado: "SO 1", sueldoBase: 3023.96, bono: 1300.00 },
+      { convenio: "EJERCITO PERUANO", grado: "SO 2", sueldoBase: 2967.87, bono: 1300.00 },
+      { convenio: "EJERCITO PERUANO", grado: "SO 3", sueldoBase: 2924.82, bono: 1250.00 },
+
+      { convenio: "MARINA DE GUERRA", grado: "VICEALMIRANTE", sueldoBase: 12668.04, bono: 2750.00 },
+      { convenio: "MARINA DE GUERRA", grado: "CONTRA ALMIRANTE", sueldoBase: 12377.18, bono: 2550.00 },
+      { convenio: "MARINA DE GUERRA", grado: "CAP NAVIO", sueldoBase: 10226.56, bono: 2200.00 },
+      { convenio: "MARINA DE GUERRA", grado: "CAP FRAGATA", sueldoBase: 6332.60, bono: 2200.00 },
+      { convenio: "MARINA DE GUERRA", grado: "CAP CORBETA", sueldoBase: 4816.38, bono: 1800.00 },
+      { convenio: "MARINA DE GUERRA", grado: "TNTE 1RO", sueldoBase: 4003.08, bono: 1650.00 },
+      { convenio: "MARINA DE GUERRA", grado: "TNTE 2DO", sueldoBase: 3342.03, bono: 1650.00 },
+      { convenio: "MARINA DE GUERRA", grado: "ALF FRAGATA", sueldoBase: 3263.36, bono: 1450.00 },
+      { convenio: "MARINA DE GUERRA", grado: "TCO JS (SUP)", sueldoBase: 3949.79, bono: 1650.00 },
+      { convenio: "MARINA DE GUERRA", grado: "TCO JS (BRG)", sueldoBase: 3790.22, bono: 1650.00 },
+      { convenio: "MARINA DE GUERRA", grado: "TCO 1", sueldoBase: 3525.18, bono: 1450.00 },
+      { convenio: "MARINA DE GUERRA", grado: "TCO 2", sueldoBase: 3298.07, bono: 1300.00 },
+      { convenio: "MARINA DE GUERRA", grado: "TCO 3", sueldoBase: 3114.80, bono: 1300.00 },
+      { convenio: "MARINA DE GUERRA", grado: "SO 1", sueldoBase: 3023.96, bono: 1300.00 },
+      { convenio: "MARINA DE GUERRA", grado: "SO 2", sueldoBase: 2967.87, bono: 1300.00 },
+      { convenio: "MARINA DE GUERRA", grado: "SO 3", sueldoBase: 2924.82, bono: 1250.00 }
+    ];
+
+    const STORAGE_KEYS = {
+      GAS_URL: "lioness_ffaa_gas_url_v4",
+      HISTORY: "lioness_ffaa_history_v4",
+      QUEUE: "lioness_ffaa_queue_v4",
+      ESCALA_CACHE: "lioness_ffaa_escala_cache_v4",
+      LAST_SYNC: "lioness_ffaa_last_sync_v4",
+      SESSION: "lioness_ffaa_session_v4",
+      USERS_CACHE: "lioness_ffaa_users_cache_v4"
+    };
+
+    const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+    const fmtPen = (n) => "S/ " + Number(n || 0).toLocaleString("es-PE", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function canonConvenio(raw) {
+      const clean = String(raw || "")
+        .trim()
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ");
+
+      if (clean === "PNP" || clean.includes("POLICIA")) return "PNP";
+      if (clean === "FAP" || clean.includes("FUERZA AEREA")) return "FUERZA AEREA DEL PERU";
+      if (clean === "MGP" || clean.includes("MARINA")) return "MARINA DE GUERRA";
+      if (clean === "EP" || clean.includes("EJERCITO")) return "EJERCITO PERUANO";
+      return clean;
+    }
+
+    function evaluarSumaSegura(raw) {
+      const cleaned = String(raw || "")
+        .replace(/,/g, ".")
+        .replace(/[^0-9.+\-\s]/g, "")
+        .trim();
+
+      if (!cleaned) return { total: 0, tieneOperacion: false, expresion: "" };
+
+      const tieneOperacion = /[+-]/.test(cleaned.slice(1));
+      const tokens = cleaned.match(/[+-]?\s*\d*\.?\d+/g);
+      if (!tokens) return { total: 0, tieneOperacion: false, expresion: "" };
+
+      let suma = 0;
+      for (const tok of tokens) {
+        const num = parseFloat(tok.replace(/\s+/g, ""));
+        if (!Number.isNaN(num)) suma += num;
+      }
+
+      return {
+        total: round2(Math.max(0, suma)),
+        tieneOperacion,
+        expresion: cleaned
+      };
+    }
+
+    function getGasUrl() {
+      const saved = (localStorage.getItem(STORAGE_KEYS.GAS_URL) || "").trim();
+      if (saved) return saved;
+      const fixed = String(DEFAULT_GAS_URL || "").trim();
+      if (fixed && !fixed.startsWith("PEGA_AQUI_")) return fixed;
+      return "";
+    }
+
+    function normalizarEscala(lista) {
+      if (!Array.isArray(lista) || !lista.length) return [];
+      return lista
+        .map((item) => {
+          const convenio = canonConvenio(item.convenio);
+          const grado = String(item.grado || "").trim();
+          const sueldoBase = round2(parseFloat(item.sueldoBase) || 0);
+          const bono = round2(parseFloat(item.bono) || 0);
+          const remuneracionBruta = item.remuneracionBruta !== undefined && item.remuneracionBruta !== null && item.remuneracionBruta !== ""
+            ? round2(parseFloat(item.remuneracionBruta) || 0)
+            : round2(sueldoBase + bono);
+          if (!convenio || !grado) return null;
+          return { convenio, grado, sueldoBase, bono, remuneracionBruta };
+        })
+        .filter(Boolean)
+        .map((item, idx) => ({ ...item, idx }));
+    }
+
+    function cargarEscalaInicial() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.ESCALA_CACHE) || "null");
+        const normalizada = normalizarEscala(cached);
+        if (normalizada.length) return normalizada;
+      } catch {}
+      return normalizarEscala(DEFAULT_ESCALA_FFAA);
+    }
+
+    let ESCALA_FFAA = cargarEscalaInicial();
+
+    const els = {
+      loginScreen: document.getElementById("loginScreen"),
+      appScreen: document.getElementById("appScreen"),
+      loginForm: document.getElementById("loginForm"),
+      loginUser: document.getElementById("loginUser"),
+      loginPass: document.getElementById("loginPass"),
+      btnLoginSubmit: document.getElementById("btnLoginSubmit"),
+      loginError: document.getElementById("loginError"),
+      userBadge: document.getElementById("userBadge"),
+      btnLogout: document.getElementById("btnLogout"),
+      statusBadge: document.getElementById("statusBadge"),
+      captureCard: document.getElementById("captureCard"),
+      semaforoDot: document.getElementById("semaforoDot"),
+      semaforoBadge: document.getElementById("semaforoBadge"),
+      convenioSelect: document.getElementById("convenioSelect"),
+      gradoSelect: document.getElementById("gradoSelect"),
+      valSueldoBase: document.getElementById("valSueldoBase"),
+      valBono: document.getElementById("valBono"),
+      valBruta: document.getElementById("valBruta"),
+      edadInput: document.getElementById("edadInput"),
+      leyInput: document.getElementById("leyInput"),
+      leyPreview: document.getElementById("leyPreview"),
+      facultativoInput: document.getElementById("facultativoInput"),
+      facultativoPreview: document.getElementById("facultativoPreview"),
+      bancoCdInput: document.getElementById("bancoCdInput"),
+      bancoCdPreview: document.getElementById("bancoCdPreview"),
+      otrosCdInput: document.getElementById("otrosCdInput"),
+      otrosCdPreview: document.getElementById("otrosCdPreview"),
+      boxPorcentaje: document.getElementById("boxPorcentaje"),
+      valPorcentaje: document.getElementById("valPorcentaje"),
+      valReglaEdad: document.getElementById("valReglaEdad"),
+      valNeto: document.getElementById("valNeto"),
+      valLiquidez: document.getElementById("valLiquidez"),
+      valEstadoLiquidez: document.getElementById("valEstadoLiquidez"),
+      btnSaveSim: document.getElementById("btnSaveSim"),
+      btnWhatsApp: document.getElementById("btnWhatsApp"),
+      btnExportImg: document.getElementById("btnExportImg"),
+      feedbackMsg: document.getElementById("feedbackMsg"),
+      historyList: document.getElementById("historyList"),
+      btnClearHistory: document.getElementById("btnClearHistory"),
+      btnInstall: document.getElementById("btnInstall"),
+      iosHint: document.getElementById("iosHint"),
+      btnConfig: document.getElementById("btnConfig"),
+      btnCloseConfig: document.getElementById("btnCloseConfig"),
+      configPanel: document.getElementById("configPanel"),
+      gasUrlInput: document.getElementById("gasUrlInput"),
+      btnSaveGasUrl: document.getElementById("btnSaveGasUrl"),
+      btnRefreshEscala: document.getElementById("btnRefreshEscala"),
+      btnSyncQueue: document.getElementById("btnSyncQueue"),
+      pendingCount: document.getElementById("pendingCount"),
+      lastSyncInfo: document.getElementById("lastSyncInfo")
+    };
+
+    function configurarCampoSuma(inputEl, previewEl, afectaCalculo = true) {
+      inputEl.addEventListener("input", () => {
+        const res = evaluarSumaSegura(inputEl.value);
+        if (previewEl) {
+          previewEl.textContent = res.tieneOperacion ? `= ${fmtPen(res.total)}` : "";
+        }
+        if (afectaCalculo) calcularSimulacion();
+      });
+
+      const consolidarSuma = () => {
+        const raw = inputEl.value.trim();
+        if (!raw) {
+          if (previewEl) previewEl.textContent = "";
+          if (afectaCalculo) calcularSimulacion();
+          return;
+        }
+        const res = evaluarSumaSegura(raw);
+        if (res.tieneOperacion) {
+          inputEl.dataset.lastExpr = res.expresion;
+          if (previewEl) previewEl.textContent = `Suma: ${res.expresion}`;
+        } else {
+          delete inputEl.dataset.lastExpr;
+          if (previewEl) previewEl.textContent = "";
+        }
+        inputEl.value = res.total.toFixed(2);
+        if (afectaCalculo) calcularSimulacion();
+      };
+
+      inputEl.addEventListener("blur", consolidarSuma);
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          consolidarSuma();
+          inputEl.blur();
+        }
+      });
+    }
+
+    configurarCampoSuma(els.leyInput, els.leyPreview, true);
+    configurarCampoSuma(els.facultativoInput, els.facultativoPreview, true);
+    configurarCampoSuma(els.bancoCdInput, els.bancoCdPreview, false);
+    configurarCampoSuma(els.otrosCdInput, els.otrosCdPreview, false);
+
+    function getSession() {
+      try {
+        return JSON.parse(sessionStorage.getItem(STORAGE_KEYS.SESSION) || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function setSession(userObj) {
+      if (userObj) {
+        sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(userObj));
+      } else {
+        sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      }
+    }
+
+    function mostrarApp(session) {
+      els.loginScreen.classList.add("hidden");
+      els.appScreen.classList.remove("hidden");
+      els.userBadge.textContent = session.nombre || session.usuario;
+      poblarConveniosEnBlanco();
+      resetearCamposEnBlanco();
+      actualizarEstadoCabecera();
+      sincronizarEscalaDesdeGAS(false);
+      sincronizarCola();
+    }
+
+    function mostrarLogin() {
+      setSession(null);
+      els.appScreen.classList.add("hidden");
+      els.loginScreen.classList.remove("hidden");
+      els.loginUser.value = "";
+      els.loginPass.value = "";
+      els.loginError.textContent = "";
+    }
+
+    async function validarUsuarioEnSheet(usuarioInput, claveInput) {
+      const uNorm = String(usuarioInput || "").trim().toLowerCase();
+      const pNorm = String(claveInput || "").trim();
+      const gasUrl = getGasUrl();
+
+      if (gasUrl) {
+        try {
+          const sep = gasUrl.includes("?") ? "&" : "?";
+          const resp = await fetch(`${gasUrl}${sep}action=auth&usuario=${encodeURIComponent(usuarioInput.trim())}&clave=${encodeURIComponent(pNorm)}&_ts=${Date.now()}`, {
+            method: "GET",
+            cache: "no-store"
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && data.ok) {
+              if (data.authorized && data.user) {
+                try {
+                  const prevUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS_CACHE) || "[]");
+                  const filtered = Array.isArray(prevUsers)
+                    ? prevUsers.filter((x) => String(x.usuario || "").toLowerCase() !== uNorm)
+                    : [];
+                  filtered.push({
+                    usuario: data.user.usuario,
+                    clave: pNorm,
+                    nombre: data.user.nombre || data.user.usuario,
+                    rol: data.user.rol || "",
+                    estado: "ACTIVO"
+                  });
+                  localStorage.setItem(STORAGE_KEYS.USERS_CACHE, JSON.stringify(filtered));
+                } catch {}
+                return { ok: true, user: data.user };
+              }
+              return { ok: false, error: data.error || "Usuario o contraseña incorrectos, o usuario inactivo." };
+            }
+          }
+        } catch {}
+      }
+
+      try {
+        const cachedUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS_CACHE) || "[]");
+        if (Array.isArray(cachedUsers) && cachedUsers.length) {
+          const found = cachedUsers.find((row) =>
+            String(row.usuario || "").trim().toLowerCase() === uNorm &&
+            String(row.clave || "").trim() === pNorm &&
+            !["NO", "INACTIVO", "BLOQUEADO", "FALSE"].includes(String(row.estado || "ACTIVO").trim().toUpperCase())
+          );
+          if (found) {
+            return { ok: true, user: found };
+          }
+          return { ok: false, error: "Credenciales no válidas en la lista autorizada." };
+        }
+      } catch {}
+
+      return { ok: false, error: "No se pudo validar con Google Sheets. Verifica tu conexión o la URL configurada." };
+    }
+
+    els.loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      els.loginError.textContent = "";
+      els.btnLoginSubmit.disabled = true;
+      els.btnLoginSubmit.textContent = "Validando acceso...";
+
+      const res = await validarUsuarioEnSheet(els.loginUser.value, els.loginPass.value);
+
+      els.btnLoginSubmit.disabled = false;
+      els.btnLoginSubmit.textContent = "Ingresar a la Calculadora";
+
+      if (!res.ok) {
+        els.loginError.textContent = res.error;
+        return;
+      }
+
+      setSession(res.user);
+      mostrarApp(res.user);
+    });
+
+    els.btnLogout.addEventListener("click", mostrarLogin);
+
+    function actualizarEstadoCabecera(extraTexto = "") {
+      const syncIso = localStorage.getItem(STORAGE_KEYS.LAST_SYNC);
+      const syncLabel = syncIso
+        ? ` · Sync: ${new Date(syncIso).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" })}`
+        : " · Modo offline listo";
+      els.statusBadge.textContent = `${ESCALA_FFAA.length} escalas activas${extraTexto || syncLabel}`;
+      els.lastSyncInfo.textContent = syncIso
+        ? `Última sincronización: ${new Date(syncIso).toLocaleString("es-PE")}`
+        : "Usando escala y caché local.";
+    }
+
+    /**
+     * Regla oficial por Convenio y Edad:
+     * - PNP: hasta 48 años -> 45%, desde 49 años a más -> 30%
+     * - EJERCITO PERUANO / MARINA DE GUERRA / FUERZA AEREA DEL PERU:
+     *   hasta 49 años (< 50) -> 47%, desde 50 años a más (>= 50) -> 30%
+     */
+    function obtenerReglaCuota(convenioRaw, edad, tieneEdad) {
+      const conv = canonConvenio(convenioRaw);
+      if (!conv) {
+        return { pct: 0, textoPct: "—", reglaDesc: "Elige convenio y edad" };
+      }
+
+      if (conv === "PNP") {
+        if (!tieneEdad) {
+          return { pct: 0.45, textoPct: "45.00%", reglaDesc: "PNP: 45% (<=48a) / 30% (>=49a)" };
+        }
+        if (edad >= 49) {
+          return { pct: 0.30, textoPct: "30.00%", reglaDesc: "PNP >= 49 años: tope 30%" };
+        }
+        return { pct: 0.45, textoPct: "45.00%", reglaDesc: "PNP hasta 48 años: tope 45%" };
+      }
+
+      // EJERCITO PERUANO, MARINA DE GUERRA, FUERZA AEREA DEL PERU
+      if (!tieneEdad) {
+        return { pct: 0.47, textoPct: "47.00%", reglaDesc: `${conv}: 47% (<50a) / 30% (>=50a)` };
+      }
+      if (edad >= 50) {
+        return { pct: 0.30, textoPct: "30.00%", reglaDesc: `${conv} >= 50 años: tope 30%` };
+      }
+      return { pct: 0.47, textoPct: "47.00%", reglaDesc: `${conv} hasta 49 años: tope 47%` };
+    }
+
+    function actualizarSemaforo(escala, edad, cuotaLiquidez) {
+      if (!escala) {
+        els.semaforoDot.className = "w-2.5 h-2.5 rounded-full bg-[#29abe2] shadow-[0_0_10px_#29abe2] shrink-0";
+        els.semaforoBadge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[#facc15] shrink-0";
+        els.semaforoBadge.textContent = "En espera";
+        els.valEstadoLiquidez.textContent = "Capacidad de cuota";
+        return;
+      }
+
+      if (edad > 75 || cuotaLiquidez <= 0) {
+        els.semaforoDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e] shrink-0";
+        els.semaforoBadge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 shrink-0";
+        els.semaforoBadge.textContent = edad > 75 ? "Edad > 75a" : "Sin liquidez";
+        els.valEstadoLiquidez.textContent = cuotaLiquidez <= 0 ? "Requiere compra de deuda" : "Revisar edad máxima";
+      } else if (cuotaLiquidez < 150) {
+        els.semaforoDot.className = "w-2.5 h-2.5 rounded-full bg-[#facc15] shadow-[0_0_10px_#facc15] shrink-0";
+        els.semaforoBadge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 shrink-0";
+        els.semaforoBadge.textContent = "Liquidez baja";
+        els.valEstadoLiquidez.textContent = "Capacidad ajustada";
+      } else {
+        els.semaforoDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0";
+        els.semaforoBadge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 shrink-0";
+        els.semaforoBadge.textContent = "Califica";
+        els.valEstadoLiquidez.textContent = "Capacidad disponible";
+      }
+    }
+
+    function obtenerEscalaActual() {
+      if (els.gradoSelect.value === "") return null;
+      const idx = Number(els.gradoSelect.value);
+      return ESCALA_FFAA[idx] || null;
+    }
+
+    function calcularSimulacion() {
+      const escala = obtenerEscalaActual();
+      const convenioSel = canonConvenio(els.convenioSelect.value);
+      const edadRaw = els.edadInput.value.trim();
+      const tieneEdad = edadRaw !== "";
+      const edad = tieneEdad ? Math.max(0, parseInt(edadRaw, 10) || 0) : 0;
+
+      const ley = evaluarSumaSegura(els.leyInput.value).total;
+      const facultativo = evaluarSumaSegura(els.facultativoInput.value).total;
+      const bancoCd = evaluarSumaSegura(els.bancoCdInput.value).total;
+      const otrosCd = evaluarSumaSegura(els.otrosCdInput.value).total;
+
+      const regla = obtenerReglaCuota(escala ? escala.convenio : convenioSel, edad, tieneEdad);
+
+      if (!escala) {
+        els.valSueldoBase.textContent = "—";
+        els.valBono.textContent = "—";
+        els.valBruta.textContent = "—";
+
+        const netoSinEscala = round2(0 - ley - facultativo);
+        const liquidezSinEscala = round2(0 - facultativo);
+        els.valPorcentaje.textContent = regla.textoPct;
+        els.valReglaEdad.textContent = regla.reglaDesc;
+        els.valNeto.textContent = fmtPen(netoSinEscala);
+        els.valLiquidez.textContent = fmtPen(liquidezSinEscala);
+        actualizarSemaforo(null, edad, liquidezSinEscala);
+        return null;
+      }
+
+      const bruto = escala.remuneracionBruta;
+      const neto = round2(bruto - ley - facultativo);
+      const cuotaLiquidez = round2((bruto - ley) * regla.pct - facultativo);
+
+      els.valSueldoBase.textContent = fmtPen(escala.sueldoBase);
+      els.valBono.textContent = fmtPen(escala.bono);
+      els.valBruta.textContent = fmtPen(bruto);
+
+      els.valPorcentaje.textContent = regla.textoPct;
+      els.valReglaEdad.textContent = regla.reglaDesc;
+      els.valNeto.textContent = fmtPen(neto);
+      els.valLiquidez.textContent = fmtPen(cuotaLiquidez);
+      actualizarSemaforo(escala, edad, cuotaLiquidez);
+
+      const session = getSession();
+
+      return {
+        ID: crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(16).slice(2, 10),
+        CONVENIO: escala.convenio,
+        GRADO: escala.grado,
+        EDAD: edad,
+        SUELDO_BASE: escala.sueldoBase,
+        REMUNERACION_BRUTA: bruto,
+        DESCUENTO_LEY: round2(ley),
+        DESCUENTO_FACULTATIVO: round2(facultativo),
+        BANCO_CD_REF: round2(bancoCd),
+        OTROS_CD_REF: round2(otrosCd),
+        PORCENTAJE_CUOTA: regla.textoPct,
+        NETO: neto,
+        CUOTA_LIQUIDEZ: cuotaLiquidez,
+        USUARIO: session ? (session.usuario || session.nombre || "") : "",
+        FECHA_HORA: new Date().toISOString()
+      };
+    }
+
+    function poblarConveniosEnBlanco() {
+      const conveniosUnicos = [...new Set(ESCALA_FFAA.map((item) => item.convenio))];
+      els.convenioSelect.innerHTML =
+        `<option value="">-- Selecciona Convenio --</option>` +
+        conveniosUnicos.map((c) => `<option value="${c}">${c}</option>`).join("");
+      els.gradoSelect.innerHTML = `<option value="">-- Selecciona Grado --</option>`;
+      calcularSimulacion();
+    }
+
+    function poblarGradosSegunConvenio() {
+      const convenio = els.convenioSelect.value;
+      if (!convenio) {
+        els.gradoSelect.innerHTML = `<option value="">-- Selecciona Grado --</option>`;
+        calcularSimulacion();
+        return;
+      }
+      const grados = ESCALA_FFAA.filter((item) => item.convenio === convenio);
+      els.gradoSelect.innerHTML =
+        `<option value="">-- Selecciona Grado --</option>` +
+        grados.map((g) => `<option value="${g.idx}">${g.grado} (${fmtPen(g.remuneracionBruta)})</option>`).join("");
+      calcularSimulacion();
+    }
+
+    function resetearCamposEnBlanco() {
+      els.convenioSelect.value = "";
+      els.gradoSelect.innerHTML = `<option value="">-- Selecciona Grado --</option>`;
+      els.edadInput.value = "";
+      els.leyInput.value = "";
+      els.facultativoInput.value = "";
+      els.bancoCdInput.value = "";
+      els.otrosCdInput.value = "";
+      els.leyPreview.textContent = "";
+      els.facultativoPreview.textContent = "";
+      els.bancoCdPreview.textContent = "";
+      els.otrosCdPreview.textContent = "";
+      calcularSimulacion();
+    }
+
+    async function sincronizarEscalaDesdeGAS(manual = false) {
+      const url = getGasUrl();
+      if (!url) {
+        if (manual) setFeedback("Configura primero la URL de Google Apps Script en API.", true);
+        return false;
+      }
+
+      if (manual) actualizarEstadoCabecera(" · Sincronizando escala...");
+
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const resp = await fetch(`${url}${sep}action=escala&_ts=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const nuevaEscala = normalizarEscala(data && data.escala);
+
+        if (!data || !data.ok || !nuevaEscala.length) {
+          throw new Error((data && data.error) || "Escala inválida");
+        }
+
+        ESCALA_FFAA = nuevaEscala;
+        localStorage.setItem(STORAGE_KEYS.ESCALA_CACHE, JSON.stringify(nuevaEscala));
+        localStorage.setItem(STORAGE_KEYS.LAST_SYNC, new Date().toISOString());
+
+        poblarConveniosEnBlanco();
+        actualizarEstadoCabecera();
+        if (manual) setFeedback(`Escala actualizada (${ESCALA_FFAA.length} filas).`);
+        return true;
+      } catch {
+        actualizarEstadoCabecera();
+        if (manual) setFeedback("No se pudo actualizar; se usa la copia local.", true);
+        return false;
+      }
+    }
+
+    function setFeedback(msg, isError = false) {
+      els.feedbackMsg.textContent = msg;
+      els.feedbackMsg.className = `text-xs text-center min-h-[1rem] ${isError ? "text-[#facc15]" : "text-[#38bdf8]"}`;
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function getQueue() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.QUEUE) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveQueue(q) {
+      localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(q));
+      els.pendingCount.textContent = String(q.length);
+    }
+
+    function renderHistory() {
+      const items = getHistory();
+      if (!items.length) {
+        els.historyList.innerHTML = `<p class="text-slate-400">Aún no hay simulaciones guardadas en este dispositivo.</p>`;
+        return;
+      }
+      els.historyList.innerHTML = items.slice(0, 8).map((row) => `
+        <div class="flex items-center justify-between rounded-2xl glass-subcard px-3.5 py-2.5">
+          <div>
+            <div class="font-bold text-white">${row.CONVENIO} · ${row.GRADO} <span class="text-slate-300 font-normal">(${row.EDAD}a)</span></div>
+            <div class="text-[11px] text-slate-300">Neto: <span class="text-[#facc15]">${fmtPen(row.NETO)}</span> · % Cuota: <span class="text-[#38bdf8]">${row.PORCENTAJE_CUOTA}</span></div>
+          </div>
+          <div class="text-right">
+            <div class="text-sm font-extrabold text-[#ff5cb3]">${fmtPen(row.CUOTA_LIQUIDEZ)}</div>
+            <div class="text-[10px] text-slate-400">ID ${row.ID}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function enviarAGoogleSheets(payload) {
+      const url = getGasUrl();
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function sincronizarCola() {
+      const queue = getQueue();
+      if (!queue.length) return;
+      const url = getGasUrl();
+      if (!url) return;
+      const restantes = [];
+      for (const item of queue) {
+        const ok = await enviarAGoogleSheets(item);
+        if (!ok) restantes.push(item);
+      }
+      saveQueue(restantes);
+    }
+
+    els.btnSaveSim.addEventListener("click", async () => {
+      const sim = calcularSimulacion();
+      if (!sim) {
+        setFeedback("Primero selecciona Convenio y Grado.", true);
+        return;
+      }
+      const history = getHistory();
+      history.unshift(sim);
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history.slice(0, 50)));
+      renderHistory();
+
+      const sent = await enviarAGoogleSheets(sim);
+      if (sent) {
+        setFeedback(`Guardado local y enviado a Google Sheets (ID: ${sim.ID}).`);
+      } else {
+        const queue = getQueue();
+        queue.push(sim);
+        saveQueue(queue);
+        setFeedback(`Guardado en el celular (ID: ${sim.ID}). Pendiente de sync.`);
+      }
+    });
+
+    els.btnWhatsApp.addEventListener("click", async () => {
+      const sim = calcularSimulacion();
+      if (!sim) {
+        setFeedback("Primero selecciona Convenio y Grado.", true);
+        return;
+      }
+      const lineas = [
+        `*SIMULACIÓN NETO Y CUOTA - LIONESS DXP*`,
+        `• Convenio: *${sim.CONVENIO}*`,
+        `• Grado: *${sim.GRADO}* (Edad: ${sim.EDAD} años)`,
+        `• Rem. Bruta: ${fmtPen(sim.REMUNERACION_BRUTA)}`,
+        `• Desc. Ley: ${fmtPen(sim.DESCUENTO_LEY)} | Facult.: ${fmtPen(sim.DESCUENTO_FACULTATIVO)}`
+      ];
+
+      if (sim.BANCO_CD_REF > 0 || sim.OTROS_CD_REF > 0) {
+        lineas.push(`• Ref. CD -> Banco CD: ${fmtPen(sim.BANCO_CD_REF)} | Otros CD: ${fmtPen(sim.OTROS_CD_REF)}`);
+      }
+
+      lineas.push(
+        `• Sueldo Neto: *${fmtPen(sim.NETO)}*`,
+        `• % Cuota Máxima: *${sim.PORCENTAJE_CUOTA}*`,
+        `• *Cuota Liquidez: ${fmtPen(sim.CUOTA_LIQUIDEZ)}*`
+      );
+
+      try {
+        await navigator.clipboard.writeText(lineas.join("\n"));
+        setFeedback("Resumen copiado para pegar en WhatsApp.");
+      } catch {
+        setFeedback("No se pudo copiar automáticamente.", true);
+      }
+    });
+
+    els.btnExportImg.addEventListener("click", async () => {
+      const sim = calcularSimulacion();
+      if (!sim) {
+        setFeedback("Primero selecciona Convenio y Grado.", true);
+        return;
+      }
+      if (typeof html2canvas === "undefined") {
+        setFeedback("El generador de imagen aún está cargando. Intenta en un segundo.", true);
+        return;
+      }
+      setFeedback("Generando tarjeta visual...");
+      try {
+        const canvas = await html2canvas(els.captureCard, {
+          backgroundColor: "#070a14",
+          scale: 2,
+          useCORS: true
+        });
+        const link = document.createElement("a");
+        link.download = `Simulacion_Lioness_${sim.CONVENIO}_${sim.GRADO.replace(/\s+/g, "_")}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        setFeedback("Tarjeta descargada en formato PNG.");
+      } catch {
+        setFeedback("No se pudo generar la imagen en este navegador.", true);
+      }
+    });
+
+    els.btnClearHistory.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.HISTORY);
+      renderHistory();
+      setFeedback("Historial local limpiado.");
+    });
+
+    els.btnConfig.addEventListener("click", () => {
+      els.gasUrlInput.value = getGasUrl();
+      actualizarEstadoCabecera();
+      els.configPanel.classList.toggle("hidden");
+    });
+    els.btnCloseConfig.addEventListener("click", () => els.configPanel.classList.add("hidden"));
+    els.btnSaveGasUrl.addEventListener("click", async () => {
+      localStorage.setItem(STORAGE_KEYS.GAS_URL, els.gasUrlInput.value.trim());
+      setFeedback("URL guardada. Sincronizando escala...");
+      await sincronizarEscalaDesdeGAS(true);
+    });
+    els.btnRefreshEscala.addEventListener("click", () => sincronizarEscalaDesdeGAS(true));
+    els.btnSyncQueue.addEventListener("click", async () => {
+      await sincronizarCola();
+      setFeedback(`Pendientes en cola: ${getQueue().length}`);
+    });
+
+    els.convenioSelect.addEventListener("change", poblarGradosSegunConvenio);
+    [els.gradoSelect, els.edadInput].forEach((el) => {
+      el.addEventListener("input", calcularSimulacion);
+      el.addEventListener("change", calcularSimulacion);
+    });
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      els.btnInstall.classList.remove("hidden");
+    });
+    els.btnInstall.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      els.btnInstall.classList.add("hidden");
+    });
+
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    if (isIos && !isStandalone) els.iosHint.classList.remove("hidden");
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    window.addEventListener("online", () => {
+      if (!getSession()) return;
+      sincronizarEscalaDesdeGAS(false);
+      sincronizarCola();
+    });
+
+    saveQueue(getQueue());
+    renderHistory();
+
+    const activeSession = getSession();
+    if (activeSession) {
+      mostrarApp(activeSession);
+    } else {
+      mostrarLogin();
+    }
+  </script>
+</body>
+</html>
