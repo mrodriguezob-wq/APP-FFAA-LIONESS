@@ -1,0 +1,19 @@
+{
+  "name": "Calculadora FFAA — LIONESS",
+  "short_name": "FFAA Lioness",
+  "description": "Calculadora de cuota de liquidez y sueldo neto para FFAA y PNP — LIONESS DXP.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070a14",
+  "theme_color": "#070a14",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23121a33'/%3E%3Cstop offset='55%25' stop-color='%23070a14'/%3E%3Cstop offset='100%25' stop-color='%23181129'/%3E%3C/linearGradient%3E%3ClinearGradient id='m' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff5cb3'/%3E%3Cstop offset='100%25' stop-color='%23b5176b'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2367e8f9'/%3E%3Cstop offset='100%25' stop-color='%231d6fd6'/%3E%3C/linearGradient%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='132' cy='135' r='44' fill='url(%23m)'/%3E%3Ccircle cx='256' cy='165' r='44' fill='url(%23c)'/%3E%3Ccircle cx='380' cy='135' r='44' fill='url(%23a)'/%3E%3Cpath d='M132 190c-44 0-68 28-68 78v72c0 36 22 56 58 56h40c28 0 44-14 44-38v-36c0-54-28-82-78-82zm0 34c28 0 44 16 44 48v24c0 10-4 14-14 14h-34c-14 0-20-6-20-20v-42c0-20 8-28 24-28z' fill='url(%23m)' fill-rule='evenodd'/%3E%3Cpath d='M380 190c-50 0-78 28-78 82v36c0 24 16 38 44 38h40c36 0 58-20 58-56v-72c0-50-24-78-68-78zm0 34c16 0 24 8 24 28v42c0 14-6 20-20 20h-34c-10 0-14-4-14-14v-24c0-32 16-48 44-48z' fill='url(%23a)' fill-rule='evenodd'/%3E%3Cpath d='M256 218c-34 0-58 20-72 54l-24 54c-8 16 2 24 20 24h28c16 0 24-10 30-24l18-48 18 48c6 14 14 24 30 24h28c18 0 28-8 20-24l-24-54c-14-34-38-54-72-54z' fill='url(%23c)'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
